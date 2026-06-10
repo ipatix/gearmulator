@@ -1,5 +1,5 @@
 #pragma once
 
-namespace sxxLib
+namespace psxLib
 {
 }

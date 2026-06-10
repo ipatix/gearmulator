@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-namespace sxxLib
+namespace psxLib
 {
 	class Patch
 	{

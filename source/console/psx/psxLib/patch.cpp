@@ -1,5 +1,5 @@
 #include "patch.h"
 
-namespace sxxLib
+namespace psxLib
 {
 }

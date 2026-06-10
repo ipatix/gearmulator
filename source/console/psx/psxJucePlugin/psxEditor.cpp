@@ -53,17 +53,6 @@ namespace psxJucePlugin
 			romSelector->SetProperty(Rml::PropertyId::PointerEvents, Rml::Style::PointerEvents::None);
 		}
 
-		if (auto* lcd = findChild("lcdSmall"))
-		{
-			m_lcdSmall.reset(new psxLcdSmall(lcd));
-		}
-
-		if (auto* lcd = findChild("lcd"))
-		{
-			m_lcd.reset(new psxLcd(lcd, m_lcdSmall.get()));
-			m_controller.setLCD(m_lcd.get());
-		}
-
 		m_midiPorts.reset(new jucePluginEditorLib::MidiPorts(*this, getProcessor()));
 
 		onPartChanged.set(m_controller.onCurrentPartChanged, [this](const uint8_t& _part)
@@ -83,24 +72,6 @@ namespace psxJucePlugin
 		addButton("btPage", psxLib::ButtonType::SwitchTypePage);
 		addButton("btMemory", psxLib::ButtonType::SwitchTypeMemory);
 		addButton("btBypass", psxLib::ButtonType::SwitchTypeBypass);
-
-		if (m_lcd.get() != nullptr)
-		{
-			m_lcd->m_sysexRemote.evLedsChanged.addListener([&](const std::array<bool, 24>& _ledStates)
-			{
-				const auto btSystem = findChild<juceRmlUi::ElemButton>("btSystem");
-				const auto btPage = findChild<juceRmlUi::ElemButton>("btPage");
-				const auto btMemory = findChild<juceRmlUi::ElemButton>("btMemory");
-				const auto btBypass = findChild<juceRmlUi::ElemButton>("btBypass");
-				const auto btEdit = findChild<juceRmlUi::ElemButton>("btEdit");
-
-				if (btPage != nullptr) btPage->SetPseudoClass("ledOn", _ledStates[0]);
-				if (btMemory != nullptr) btMemory->SetPseudoClass("ledOn", _ledStates[1]);
-				if (btBypass != nullptr) btBypass->SetPseudoClass("ledOn", _ledStates[2]);
-				if (btEdit != nullptr) btEdit->SetPseudoClass("ledOn", _ledStates[3]);
-				if (btSystem != nullptr) btSystem->SetPseudoClass("ledOn", _ledStates[4]);
-			});
-		}
 	}
 
 	jucePluginEditorLib::patchManager::PatchManager* Editor::createPatchManager(Rml::Element* _parent)
@@ -117,7 +88,6 @@ namespace psxJucePlugin
 
 	Editor::~Editor()
 	{
-		m_controller.setLCD({});
 		m_midiPorts.reset();
 	}
 

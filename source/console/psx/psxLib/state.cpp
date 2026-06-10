@@ -2,6 +2,6 @@
 
 #include "miditypes.h"
 
-namespace sxxLib
+namespace psxLib
 {
 }
