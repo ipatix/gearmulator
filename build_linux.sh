@@ -1,7 +1,10 @@
+#!/bin/sh
+
+set -eu
+
 host=$(hostname)
 
-if [ -z "$1" ]
-then
+if [ -z "$1" ]; then
 	threads=4
 else
 	threads=$1
