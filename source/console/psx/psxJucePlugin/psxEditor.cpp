@@ -31,28 +31,6 @@ namespace psxJucePlugin
 	{
 		jucePluginEditorLib::Editor::create();
 
-		if(auto* romSelector = findChild<juceRmlUi::ElemComboBox>("romselector", false))
-		{
-			const auto roms = psxLib::RomLoader::findROMs();
-
-			if (roms.size() == 0)
-				romSelector->addOption("<No ROM found>");
-			else
-			{
-				for (const auto& rom : roms)
-				{
-					if (rom.isValid())
-					{
-						const auto& name = rom.getName();
-						romSelector->addOption(name);
-					}
-				}
-			}
-
-			romSelector->setValue(0);
-			romSelector->SetProperty(Rml::PropertyId::PointerEvents, Rml::Style::PointerEvents::None);
-		}
-
 		m_midiPorts.reset(new jucePluginEditorLib::MidiPorts(*this, getProcessor()));
 
 		onPartChanged.set(m_controller.onCurrentPartChanged, [this](const uint8_t& _part)
@@ -124,12 +102,5 @@ namespace psxJucePlugin
 
 		for (const auto& data : midiData)
 			m_controller.sendSysEx(data.sysex);
-
-		// Front-panel edits don't trigger any MIDI from the SRV-330 firmware (manual
-		// §2 — only EXP-pedal CC and MIDI-THRU bypass are transmitted). Schedule a
-		// delayed pull of the edit buffer so any parameter changes the user makes via
-		// UP/DOWN/EDIT/etc. eventually show up in the JUCE editor. Repeated button
-		// presses within the delay window coalesce to a single refresh.
-		m_controller.requestEditBufferDelayed();
 	}
 }
