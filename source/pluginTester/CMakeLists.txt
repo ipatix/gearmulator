@@ -11,11 +11,11 @@ set(SOURCES
 )
 
 juce_add_console_app(pluginTester
-	COMPANY_NAME "The Usual Suspects"                 # Specify the name of the plugin's author
-	COMPANY_WEBSITE "https://dsp56300.com"
+	COMPANY_NAME "ipatix"                             # Specify the name of the plugin's author
+	COMPANY_WEBSITE "https://www.ipatix.de"
 	FORMATS VST VST3 AU LV2 CLAP                      # The formats to build. Other valid formats are: AAX Unity VST AU AUv3 LV2
 	PRODUCT_NAME "pluginTester"                       # The name of the final executable, which can differ from the target name
-	BUNDLE_ID "com.theusualsuspects.plugintester"
+	BUNDLE_ID "de.ipatix.plugintester"
 )
 
 juce_generate_juce_header(pluginTester)

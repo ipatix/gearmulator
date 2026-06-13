@@ -5,10 +5,10 @@ project(midiLearnTest VERSION ${CMAKE_PROJECT_VERSION})
 set(SOURCES midiLearnTest.cpp)
 
 juce_add_console_app(midiLearnTest
-	COMPANY_NAME "The Usual Suspects"
-	COMPANY_WEBSITE "https://dsp56300.com"
+	COMPANY_NAME "ipatix"
+	COMPANY_WEBSITE "https://www.ipatix.de"
 	PRODUCT_NAME "midiLearnTest"
-	BUNDLE_ID "com.theusualsuspects.midilearntest"
+	BUNDLE_ID "de.ipatix.midilearntest"
 )
 
 juce_generate_juce_header(midiLearnTest)

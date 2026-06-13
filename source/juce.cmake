@@ -121,8 +121,8 @@ macro(createJucePlugin targetName productName isSynth plugin4CC binaryDataProjec
 		# VERSION ...                                     # Set this if the plugin version is different to the project version
 		# ICON_BIG ...                                    # ICON_* arguments specify a path to an image file to use as an icon for the Standalone
 		# ICON_SMALL ...
-		COMPANY_NAME "The Usual Suspects"                 # Specify the name of the plugin's author
-		COMPANY_WEBSITE "https://dsp56300.wordpress.com"
+		COMPANY_NAME "ipatix"                             # Specify the name of the plugin's author
+		COMPANY_WEBSITE "https://www.ipatix.de"
 		IS_SYNTH ${isSynth}                               # Is this a synth or an effect?
 		NEEDS_MIDI_INPUT TRUE                             # Does the plugin need midi input?
 		NEEDS_MIDI_OUTPUT TRUE                            # Does the plugin need midi output?
@@ -137,8 +137,8 @@ macro(createJucePlugin targetName productName isSynth plugin4CC binaryDataProjec
 		PRODUCT_NAME ${productName}                       # The name of the final executable, which can differ from the target name
 		VST3_AUTO_MANIFEST TRUE                           # While generating a moduleinfo.json is nice, Juce does not properly package using cpack on Win/Linux
 		                                                  # and completely fails on Linux if we change the suffix to .vst3, so we skip that completely for now
-		BUNDLE_ID "com.theusualsuspects.${productName}"
-		LV2URI "http://theusualsuspects.lv2/${productName}"
+		BUNDLE_ID "de.ipatix.${productName}"
+		LV2URI "http://ipatix.lv2/${productName}"
 	)
 
 	target_sources(${targetName} PRIVATE ${SOURCES} serverPlugin.cpp)
@@ -186,10 +186,10 @@ macro(createJucePlugin targetName productName isSynth plugin4CC binaryDataProjec
 
 	if(USE_CLAP)
 		clap_juce_extensions_plugin(TARGET ${targetName}
-			CLAP_ID "com.theusualsuspects.${plugin4CC}"
+			CLAP_ID "de.ipatix.${plugin4CC}"
 			CLAP_FEATURES ${clapFeatures}
-			CLAP_SUPPORT_URL "https://dsp56300.wordpress.com"
-			CLAP_MANUAL_URL "https://dsp56300.wordpress.com"
+			CLAP_SUPPORT_URL "https://www.ipatix.de"
+			CLAP_MANUAL_URL "https://www.ipatix.de"
 			CLAP_USE_JUCE_PARAMETER_RANGES "DISCRETE"
 			)
 		set_property(TARGET ${targetName}_CLAP PROPERTY FOLDER ${targetName})
